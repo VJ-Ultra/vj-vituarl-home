@@ -1,44 +1,87 @@
 # vj-vituarl-home
 
-Website giới thiệu VJ-Vituarl: thông điệp, tính năng, bảng giá Free / Pro / Studio, hỏi đáp, liên hệ.
+Website giới thiệu VJ-Vituarl: thông điệp, video demo, tính năng, bảng giá Free / Pro / Studio, hỏi đáp, liên hệ.
 
-- Trang tĩnh (`index.html` + `style.css`, vài dòng JS cho nút liên hệ), không cần build.
-- Đăng bằng **GitHub Pages** từ nhánh `main`. Merge vào `main` là trang tự cập nhật sau 1–2 phút.
-- Nút tải trỏ tới bản mới nhất ở [VJ-Ultra/vj-vituarl-releases](https://github.com/VJ-Ultra/vj-vituarl-releases/releases/latest), không cần sửa trang khi phát hành bản mới.
-- Mọi câu mô tả tính năng phải có trong README / code của app. **Không** đưa lên tính năng chưa có (MIDI, video native/NDI, logo công ty trên trang MC), không bịa lời khách khen hay số liệu.
+**Next.js 16 (App Router, TypeScript)**, xuất **trang tĩnh** (`output: "export"`) → thư mục `out/`, đưa lên **Cloudflare**. Không cần máy chủ.
 
-## Điền thông tin liên hệ
+## Chạy trên máy
 
-Cuối `index.html`, sửa đúng một dòng:
+Cần Node.js ≥ 20.9.
 
-```js
-var LIEN_HE = { zalo: '0901234567', dienThoai: '0901 234 567', email: 'ban-hang@...' };
+```bash
+npm ci
+npm run dev        # http://localhost:3000
+npm run build      # xuất trang tĩnh ra out/
+npm run lint
 ```
 
-Mọi nút "Nhắn Zalo", "Gọi điện", "Gửi email" trên trang tự dùng thông tin này. Khi còn để trống, các nút cuộn xuống mục Liên hệ và trang hiện "đang được cập nhật". **Chưa quảng bá trang khi chưa điền.**
+## Sửa nội dung
 
-## Ảnh / video (thư mục `media/`)
+| Muốn sửa | File |
+|---|---|
+| Zalo / điện thoại / email, giá, tên miền, link tải | `src/config/site.ts` (hoặc biến môi trường, xem dưới) |
+| Chữ các phần trên trang | `src/components/` (`Hero.tsx`, `NoiDung.tsx`, `BanHang.tsx`, `DauTrang.tsx`) |
+| Tiêu đề, mô tả SEO, thẻ chia sẻ | `src/app/layout.tsx` |
+| Giao diện | `src/app/globals.css` |
+| Ảnh / video | `public/media/` |
+| Ảnh xem trước khi chia sẻ link (1200×630) | `src/app/opengraph-image.jpg` |
+| Icon | `src/app/icon.png`, `src/app/apple-icon.png` |
 
-Tất cả chụp / quay từ **app thật (bản 0.1.0)** chạy trên Windows, với project demo «Tiệc cưới Minh & Lan» dựng bằng đúng mẫu Tiệc cưới của app. Ảnh nền, nhạc và tên người trong demo là dữ liệu mẫu tự tạo (không dùng ảnh/nhạc có bản quyền).
+Mọi câu mô tả tính năng phải có trong README / code của app. **Không** đưa lên tính năng chưa có (MIDI, video native/NDI, logo công ty trên trang MC), không bịa lời khách khen hay số liệu.
 
-| File | Nội dung | Dùng ở |
+Khi Zalo / điện thoại / email còn trống, các nút liên hệ cuộn tới mục Liên hệ và trang báo "đang được cập nhật". **Chưa quảng bá trang khi chưa điền.**
+
+## Biến môi trường (đặt trong Cloudflare khi build)
+
+| Biến | Ví dụ | Dùng cho |
 |---|---|---|
-| `demo.mp4` (48 giây, không tiếng) + `demo-poster.jpg` | App bên trái + trang MC trên điện thoại bên phải: chuyển mục, hiện lower-third, đồng hồ đếm ngược. Có chú thích tiếng Việt | Đầu trang |
-| `app-tong-quan.jpg` | Màn hình chính với mẫu Tiệc cưới | Một app thay 5 phần mềm |
-| `dien-thoai-mc.jpg` | Trang MC trên điện thoại | MC luôn biết còn bao nhiêu giây |
-| `bao-cao-sau-show.jpg` | Báo cáo sau show do app xuất (**dữ liệu minh hoạ**) | Show đúng giờ |
-| `kiem-tra-truoc-show.jpg` | Hộp thoại Kiểm tra trước show | Không khoá giữa show |
-| `lower-third.jpg` | Màn chiếu hiện tên người phát biểu | Tất cả tính năng |
-| `og-image.jpg` (1200×630) | Ảnh xem trước khi chia sẻ link Zalo / Facebook | Thẻ `og:image` |
+| `NEXT_PUBLIC_SITE_URL` | `https://vj-vituarl.vn` | canonical, ảnh chia sẻ, sitemap – **bắt buộc đặt đúng tên miền thật** |
+| `NEXT_PUBLIC_ZALO` | `0901234567` | nút Nhắn Zalo |
+| `NEXT_PUBLIC_PHONE` | `0901 234 567` | nút Gọi điện |
+| `NEXT_PUBLIC_EMAIL` | `ban-hang@...` | nút Gửi email |
+| `NODE_VERSION` | `22` | phiên bản Node khi Cloudflare build |
 
-Chưa có: video **hướng dẫn có lời thoại** (Marketing quay), ảnh màn hình sân khấu / tường lời chúc. Khi thêm ảnh: dùng `<figure class="anh">` + `<img ... width height loading="lazy">` + `<figcaption>`, nén JPG < 250 KB.
+Biến `NEXT_PUBLIC_*` được gắn vào trang lúc build: đổi biến thì phải build lại (Retry deployment).
 
-Sau khi merge, kiểm tra ảnh chia sẻ bằng Facebook Sharing Debugger (Zalo có thể lưu ảnh cũ vài giờ).
+## Đưa lên Cloudflare
 
-## Giá
+### Cách 1 – Cloudflare Pages (nối Git, khuyên dùng)
 
-Bảng giá đang hiện **giá mở bán** (Pro 1.200.000 đ, vé 3 ngày 129.000 đ, Studio 4.900.000 đ) theo `docs/go-live/02-bang-gia.md` của repo VJ-Vituarl. Đổi giá: sửa bảng `#bang-gia` và khối `ld+json` ở đầu `index.html`.
+1. Cloudflare dashboard › **Workers & Pages** › **Create** › **Pages** › **Connect to Git** › chọn repo `VJ-Ultra/vj-vituarl-home`.
+2. Cấu hình build:
+   - Framework preset: **Next.js (Static HTML Export)** (hoặc None)
+   - Build command: `npm run build`
+   - Build output directory: `out`
+3. **Environment variables**: đặt các biến ở bảng trên (ít nhất `NEXT_PUBLIC_SITE_URL`, `NODE_VERSION`).
+4. **Custom domains**: thêm tên miền, rồi cập nhật `NEXT_PUBLIC_SITE_URL` cho khớp và build lại.
+
+Mỗi lần merge vào nhánh production là Cloudflare tự build và đăng; pull request có link xem trước riêng.
+
+### Cách 2 – Cloudflare Workers (static assets)
+
+```bash
+npm run build
+npx wrangler deploy      # dùng wrangler.jsonc, đăng thư mục out/
+```
+
+`public/_headers` đặt cache dài cho `/_next/static/*` và `/media/*` (áp dụng cho cả hai cách).
+
+## Ảnh / video (`public/media/`)
+
+Tất cả chụp / quay từ **app thật (bản 0.1.0)** với project demo «Tiệc cưới Minh & Lan» dựng bằng đúng mẫu Tiệc cưới của app; ảnh nền, nhạc, tên người là dữ liệu mẫu tự tạo.
+
+| File | Nội dung |
+|---|---|
+| `demo.mp4` (48 giây, không tiếng) + `demo-poster.jpg` | App + trang MC trên điện thoại đổi mục cùng lúc, lower-third, đồng hồ đếm ngược |
+| `app-tong-quan.jpg` | Màn hình chính với mẫu Tiệc cưới |
+| `dien-thoai-mc.jpg` | Trang MC trên điện thoại |
+| `bao-cao-sau-show.jpg` | Báo cáo sau show (**dữ liệu minh hoạ**) |
+| `kiem-tra-truoc-show.jpg` | Hộp thoại Kiểm tra trước show |
+| `lower-third.jpg` | Màn chiếu hiện tên người phát biểu |
+| `og-image.jpg` | Bản gốc ảnh chia sẻ (đã chép sang `src/app/opengraph-image.jpg`) |
+
+Chưa có: video hướng dẫn có lời thoại (kịch bản ở `docs/go-live/07-kich-ban-video.md` của repo VJ-Vituarl).
 
 ## Sửa trang
 
-Mở `index.html` bằng trình duyệt để xem trước, thử cả độ rộng điện thoại (F12 › biểu tượng điện thoại, 375px). Sửa xong tạo pull request; người duyệt kiểm tra trên điện thoại và máy tính trước khi merge.
+Tạo pull request → Cloudflare Pages build bản xem trước → kiểm tra trên điện thoại và máy tính → merge.

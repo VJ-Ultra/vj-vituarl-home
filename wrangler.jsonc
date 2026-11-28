@@ -1,0 +1,9 @@
+// Dùng khi triển khai bằng Cloudflare Workers (static assets). Với Cloudflare Pages thì không cần file này.
+{
+  "name": "vj-vituarl-home",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}

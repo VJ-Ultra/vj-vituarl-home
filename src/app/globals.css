@@ -1,7 +1,8 @@
+/* Giao diện website VJ-Vituarl (một trang). Màu chủ đạo lấy từ logo. */
 :root { --bg:#0e0f13; --bg2:#13151b; --fg:#eceef3; --muted:#9aa0ad; --card:#181a21; --line:#2a2d37; --accent:#5b6cff; --accent2:#8b5cf6; --ok:#4ade80; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 var(--font-chinh), system-ui, "Segoe UI", Roboto, sans-serif; }
 a { color:inherit; }
 img { max-width:100%; height:auto; }
 h1, h2, h3 { line-height:1.25; }
