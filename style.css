@@ -34,9 +34,13 @@ h3 { font-size:18px; margin:0 0 6px; }
 .diem-nhan li { padding-left:28px; position:relative; }
 .diem-nhan li::before { content:"✓"; position:absolute; left:0; color:var(--ok); font-weight:700; }
 
-/* khung chờ ảnh / video */
-.anh-cho { border:2px dashed var(--line); border-radius:12px; padding:24px; min-height:180px; display:flex; align-items:center; justify-content:center; text-align:center; color:var(--muted); font-size:14px; background:var(--bg2); margin-top:16px; }
-.anh-cho.video { min-height:260px; }
+/* ảnh / video tính năng (chụp từ app thật) */
+.anh { margin:16px 0 0; }
+.anh img, .anh video { display:block; width:100%; height:auto; border-radius:12px; border:1px solid var(--line); background:var(--bg2); box-shadow:0 12px 40px rgba(0,0,0,.45); }
+.anh figcaption { color:var(--muted); font-size:14px; margin-top:8px; }
+.anh.video { margin-top:28px; }
+.anh.khung-dt, .anh.doc { max-width:320px; margin-left:auto; margin-right:auto; }
+.anh.khung-dt img { border:10px solid #1f2129; border-radius:28px; }
 
 /* lưới thẻ */
 .luoi { list-style:none; padding:0; margin:0; display:grid; gap:16px; }

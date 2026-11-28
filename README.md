@@ -17,22 +17,23 @@ var LIEN_HE = { zalo: '0901234567', dienThoai: '0901 234 567', email: 'ban-hang@
 
 Mọi nút "Nhắn Zalo", "Gọi điện", "Gửi email" trên trang tự dùng thông tin này. Khi còn để trống, các nút cuộn xuống mục Liên hệ và trang hiện "đang được cập nhật". **Chưa quảng bá trang khi chưa điền.**
 
-## Ảnh / video cần thay
+## Ảnh / video (thư mục `media/`)
 
-Các khung viền đứt (`class="anh-cho"`) là chỗ chờ ảnh thật. Thay mỗi khung bằng `<img src="..." alt="..." width="..." height="..." loading="lazy">` (hoặc video):
+Tất cả chụp / quay từ **app thật (bản 0.1.0)** chạy trên Windows, với project demo «Tiệc cưới Minh & Lan» dựng bằng đúng mẫu Tiệc cưới của app. Ảnh nền, nhạc và tên người trong demo là dữ liệu mẫu tự tạo (không dùng ảnh/nhạc có bản quyền).
 
-| Khung | Nội dung |
-|---|---|
-| Đầu trang | Video demo 60 giây: mẫu Tiệc cưới → MC quét QR → bấm N chuyển mục → karaoke YouTube → báo cáo sau show |
-| Một app thay 5 phần mềm | Toàn cảnh app, mẫu Tiệc cưới trên timeline, «Kết thúc ≈ HH:MM» |
-| MC luôn biết còn bao nhiêu giây | Tay cầm điện thoại trang MC + TV sân khấu hiện «+0:15» và tin nhắn đạo diễn |
-| Show đúng giờ, có báo cáo | Báo cáo sau show, ghi «dữ liệu minh hoạ» |
-| Không khoá giữa show | Clip 15 giây: rút USB sound card, nhạc chạy tiếp |
-| Tất cả tính năng | Màn LED hiện tường lời chúc + điện thoại khách gửi qua QR |
+| File | Nội dung | Dùng ở |
+|---|---|---|
+| `demo.mp4` (48 giây, không tiếng) + `demo-poster.jpg` | App bên trái + trang MC trên điện thoại bên phải: chuyển mục, hiện lower-third, đồng hồ đếm ngược. Có chú thích tiếng Việt | Đầu trang |
+| `app-tong-quan.jpg` | Màn hình chính với mẫu Tiệc cưới | Một app thay 5 phần mềm |
+| `dien-thoai-mc.jpg` | Trang MC trên điện thoại | MC luôn biết còn bao nhiêu giây |
+| `bao-cao-sau-show.jpg` | Báo cáo sau show do app xuất (**dữ liệu minh hoạ**) | Show đúng giờ |
+| `kiem-tra-truoc-show.jpg` | Hộp thoại Kiểm tra trước show | Không khoá giữa show |
+| `lower-third.jpg` | Màn chiếu hiện tên người phát biểu | Tất cả tính năng |
+| `og-image.jpg` (1200×630) | Ảnh xem trước khi chia sẻ link Zalo / Facebook | Thẻ `og:image` |
 
-Thêm **ảnh chia sẻ 1200×630** (`og-image.png`: logo + "Một app thay 5 phần mềm chạy show" + ảnh app), rồi sửa thẻ `og:image` (+ width/height) và đổi `twitter:card` thành `summary_large_image`. Kiểm tra bằng Facebook Sharing Debugger.
+Chưa có: video **hướng dẫn có lời thoại** (Marketing quay), ảnh màn hình sân khấu / tường lời chúc. Khi thêm ảnh: dùng `<figure class="anh">` + `<img ... width height loading="lazy">` + `<figcaption>`, nén JPG < 250 KB.
 
-Chỉ dùng ảnh chụp app thật, dữ liệu mẫu ("Anh A & Chị B"), nhạc nền có quyền sử dụng.
+Sau khi merge, kiểm tra ảnh chia sẻ bằng Facebook Sharing Debugger (Zalo có thể lưu ảnh cũ vài giờ).
 
 ## Giá
 
