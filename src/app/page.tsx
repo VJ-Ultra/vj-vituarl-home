@@ -1,7 +1,7 @@
-import { BangGia, ChanTrang, HoiDap, LienHe, ZaloNoi } from "@/components/BanHang";
-import { DauTrang } from "@/components/DauTrang";
+import { BangGia, HoiDap, LienHe } from "@/components/BanHang";
 import { Hero } from "@/components/Hero";
 import { DanhChoAi, ThongDiep, TinhNang, VanDe, YenTam } from "@/components/NoiDung";
+import { HocNhanh, ViDuNoiBat } from "@/components/TrangChuThem";
 import { DOWNLOAD_URL, GIA, SITE_NAME, SITE_URL } from "@/config/site";
 
 const jsonLd = {
@@ -27,20 +27,19 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <DauTrang />
       <main>
         <Hero />
         <VanDe />
         <ThongDiep />
         <DanhChoAi />
         <TinhNang />
+        <ViDuNoiBat />
         <YenTam />
         <BangGia />
+        <HocNhanh />
         <HoiDap />
         <LienHe />
       </main>
-      <ChanTrang />
-      <ZaloNoi />
     </>
   );
 }

@@ -17,7 +17,7 @@ export function linkLienHe(kenh: KenhLienHe): string | null {
 
 export const daCoLienHe = () => Boolean(LIEN_HE.zalo || LIEN_HE.dienThoai || LIEN_HE.email);
 
-/** Nút liên hệ: có số thì mở Zalo / gọi / email, chưa có thì cuộn tới mục Liên hệ. */
+/** Nút liên hệ: có số thì mở Zalo / gọi / email, chưa có thì tới mục Liên hệ ở trang chủ. */
 export function NutLienHe({
   kenh = "zalo",
   className = "btn",
@@ -34,7 +34,7 @@ export function NutLienHe({
   return (
     <a
       className={className}
-      href={href ?? "#lien-he"}
+      href={href ?? "/#lien-he"}
       aria-label={ariaLabel}
       {...(ngoai ? { target: "_blank", rel: "noopener" } : {})}
     >

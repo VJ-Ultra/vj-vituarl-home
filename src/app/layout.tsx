@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
+import { ChanTrang, ZaloNoi } from "@/components/BanHang";
+import { DauTrang } from "@/components/DauTrang";
 import { SITE_NAME, SITE_URL } from "@/config/site";
 import "./globals.css";
 
@@ -16,7 +18,10 @@ const MO_TA =
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${SITE_URL}/`),
-  title: "Phần mềm chạy show sự kiện, tiệc cưới – nhạc, màn LED, kịch bản MC | VJ-Vituarl",
+  title: {
+    default: "Phần mềm chạy show sự kiện, tiệc cưới – nhạc, màn LED, kịch bản MC | VJ-Vituarl",
+    template: "%s | VJ-Vituarl",
+  },
   description: MO_TA,
   alternates: { canonical: "./" },
   openGraph: {
@@ -38,7 +43,12 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="vi" className={font.variable}>
-      <body>{children}</body>
+      <body>
+        <DauTrang />
+        {children}
+        <ChanTrang />
+        <ZaloNoi />
+      </body>
     </html>
   );
 }

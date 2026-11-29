@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { DOWNLOAD_URL, GIA, formatVnd } from "@/config/site";
 import { NutLienHe, daCoLienHe } from "./NutLienHe";
@@ -151,6 +152,26 @@ export function LienHe() {
 export function ChanTrang() {
   return (
     <footer className="wrap chan-trang">
+      <nav className="chan-menu" aria-label="Liên kết cuối trang">
+        <div>
+          <strong>Sản phẩm</strong>
+          <Link href="/#tinh-nang">Tính năng</Link>
+          <Link href="/#bang-gia">Bảng giá</Link>
+          <Link href="/tai-ve">Tải về</Link>
+        </div>
+        <div>
+          <strong>Học cách dùng</strong>
+          <Link href="/huong-dan/show-dau-tien">Dựng show đầu tiên</Link>
+          <Link href="/huong-dan">Hướng dẫn sử dụng</Link>
+          <Link href="/vi-du">Kịch bản mẫu</Link>
+        </div>
+        <div>
+          <strong>Hỗ trợ</strong>
+          <Link href="/huong-dan/xu-ly-su-co">Xử lý sự cố</Link>
+          <Link href="/#hoi-dap">Hỏi đáp</Link>
+          <Link href="/#lien-he">Liên hệ</Link>
+        </div>
+      </nav>
       <p>
         © VJ-Vituarl · <a href={DOWNLOAD_URL}>Tải bản mới nhất</a>
       </p>

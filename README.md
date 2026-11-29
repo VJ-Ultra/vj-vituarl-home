@@ -17,10 +17,24 @@ npm run lint
 
 ## Sửa nội dung
 
+Các trang:
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `/` | Trang chủ: thông điệp, video demo, tính năng, ví dụ, bảng giá, hỏi đáp, liên hệ |
+| `/huong-dan` | Hướng dẫn sử dụng: 14 bài theo nhóm, ô tìm kiếm (gõ không dấu vẫn tìm được) |
+| `/huong-dan/<bài>` | Từng bài: mục lục bên trái, "Trong bài này", bài trước / bài sau |
+| `/vi-du` | 7 kịch bản mẫu có sẵn trong app |
+| `/vi-du/<mẫu>` | Kịch bản từng mẫu: nhập giờ bắt đầu → giờ từng mục, tải CSV / sao chép để nhập vào app, gợi ý dùng tính năng |
+| `/tai-ve` | Tải về: bản mới nhất, ngày phát hành, SHA-256, ghi chú phiên bản (đọc `latest.json` của repo releases **lúc build**) |
+
 | Muốn sửa | File |
 |---|---|
 | Zalo / điện thoại / email, giá, tên miền, link tải | `src/config/site.ts` (hoặc biến môi trường, xem dưới) |
-| Chữ các phần trên trang | `src/components/` (`Hero.tsx`, `NoiDung.tsx`, `BanHang.tsx`, `DauTrang.tsx`) |
+| Chữ các phần trên trang chủ | `src/components/` (`Hero.tsx`, `NoiDung.tsx`, `BanHang.tsx`, `TrangChuThem.tsx`) |
+| Menu đầu trang / chân trang | `src/components/DauTrang.tsx`, `ChanTrang` trong `BanHang.tsx` |
+| Bài hướng dẫn sử dụng | `src/content/huong-dan.tsx` (thêm bài = thêm một phần tử vào `BAI`, trang và sitemap tự có) |
+| Kịch bản mẫu (trang Ví dụ) | `src/content/vi-du.ts` – **chép đúng** `crates/app/src/templates.rs` của app; app đổi mẫu thì sửa theo |
 | Tiêu đề, mô tả SEO, thẻ chia sẻ | `src/app/layout.tsx` |
 | Giao diện | `src/app/globals.css` |
 | Ảnh / video | `public/media/` |
@@ -42,6 +56,8 @@ Khi Zalo / điện thoại / email còn trống, các nút liên hệ cuộn t�
 | `NODE_VERSION` | `22` | phiên bản Node khi Cloudflare build |
 
 Biến `NEXT_PUBLIC_*` được gắn vào trang lúc build: đổi biến thì phải build lại (Retry deployment).
+
+**Phát hành bản app mới thì build lại website** (Cloudflare › Retry deployment, hoặc đặt Deploy Hook) để trang Tải về hiện phiên bản và SHA-256 mới. Không đọc được `latest.json` lúc build thì trang vẫn có nút tới trang phát hành, build không lỗi.
 
 ## Đưa lên Cloudflare
 
