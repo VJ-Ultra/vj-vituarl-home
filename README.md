@@ -43,16 +43,16 @@ Các trang:
 
 Mọi câu mô tả tính năng phải có trong README / code của app. **Không** đưa lên tính năng chưa có (MIDI, video native/NDI, logo công ty trên trang MC), không bịa lời khách khen hay số liệu.
 
-Khi Zalo / điện thoại / email còn trống, các nút liên hệ cuộn tới mục Liên hệ và trang báo "đang được cập nhật". **Chưa quảng bá trang khi chưa điền.**
+Liên hệ hiện tại (mặc định trong `src/config/site.ts`): Zalo 0969 547 388, email phanhuy121096@gmail.com. Chưa có số gọi điện nên nút Gọi điện không hiện; đặt `NEXT_PUBLIC_PHONE` (hoặc sửa file) là nút tự hiện. Biến môi trường trên Cloudflare ghi đè giá trị mặc định.
 
 ## Biến môi trường (đặt trong Cloudflare khi build)
 
 | Biến | Ví dụ | Dùng cho |
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | `https://vj-vituarl.vn` | canonical, ảnh chia sẻ, sitemap – **bắt buộc đặt đúng tên miền thật** |
-| `NEXT_PUBLIC_ZALO` | `0901234567` | nút Nhắn Zalo |
+| `NEXT_PUBLIC_ZALO` | `0969 547 388` | nút Nhắn Zalo (bỏ trống thì dùng số trong `site.ts`) |
 | `NEXT_PUBLIC_PHONE` | `0901 234 567` | nút Gọi điện |
-| `NEXT_PUBLIC_EMAIL` | `ban-hang@...` | nút Gửi email |
+| `NEXT_PUBLIC_EMAIL` | `ban-hang@...` | nút email (bỏ trống thì dùng email trong `site.ts`) |
 | `NODE_VERSION` | `22` | phiên bản Node khi Cloudflare build |
 
 Biến `NEXT_PUBLIC_*` được gắn vào trang lúc build: đổi biến thì phải build lại (Retry deployment).
