@@ -7,7 +7,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { LuuY, Menu, Meo, NhanGoi, Phim } from "@/components/BaiViet";
-import { DOWNLOAD_URL } from "@/config/site";
 
 export type Phan = { id: string; tieuDe: string; noiDung: ReactNode };
 
@@ -62,7 +61,7 @@ export const BAI: Bai[] = [
           <>
             <ol>
               <li>
-                Tải file <code>VJ-Vituarl-Setup-&lt;phiên bản&gt;.exe</code> ở <a href={DOWNLOAD_URL}>trang tải về</a>.
+                Tải file <code>VJ-Vituarl-Setup-&lt;phiên bản&gt;.exe</code> ở <Link href="/tai-ve">trang Tải về</Link>.
               </li>
               <li>Mở file. Chọn cài cho mọi người dùng (cần quyền admin) hoặc chỉ cho tài khoản đang dùng.</li>
               <li>

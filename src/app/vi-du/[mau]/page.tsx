@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LichTrinh } from "@/components/LichTrinh";
 import { NutLienHe } from "@/components/NutLienHe";
-import { DOWNLOAD_URL, SITE_URL } from "@/config/site";
+import { SITE_URL } from "@/config/site";
+import { linkTai } from "@/lib/ban-moi";
 import { BAI } from "@/content/huong-dan";
 import { VI_DU, dinhDangPhut, timViDu, tongPhut } from "@/content/vi-du";
 
@@ -29,6 +30,7 @@ export default async function ViDuChiTiet({ params }: PageProps<"/vi-du/[mau]">)
   const v = timViDu((await params).mau);
   if (!v) notFound();
   const khac = VI_DU.filter((x) => x.slug !== v.slug);
+  const tai = await linkTai();
   const tenBai = (slug?: string) => BAI.find((b) => b.slug === slug)?.tieuDe;
 
   return (
@@ -75,7 +77,7 @@ export default async function ViDuChiTiet({ params }: PageProps<"/vi-du/[mau]">)
       <h2>Dựng show này trong app</h2>
       <ol className="cac-buoc">
         <li>
-          <a href={DOWNLOAD_URL}>Tải và cài</a> bản miễn phí (Windows 10/11).
+          <a href={tai}>Tải và cài</a> bản miễn phí (Windows 10/11).
         </li>
         <li>
           <strong>File › Project mới từ mẫu › {v.ten}</strong>.
@@ -87,7 +89,7 @@ export default async function ViDuChiTiet({ params }: PageProps<"/vi-du/[mau]">)
         </li>
       </ol>
       <p className="cta">
-        <a className="btn" href={DOWNLOAD_URL}>
+        <a className="btn" href={tai}>
           Tải bản miễn phí
         </a>
         <NutLienHe className="btn ghost">Đặt demo 10 phút qua Zalo</NutLienHe>

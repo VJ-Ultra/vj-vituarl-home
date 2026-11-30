@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { NutLienHe } from "@/components/NutLienHe";
-import { DOWNLOAD_URL, SITE_URL } from "@/config/site";
+import { RELEASES_URL, SITE_URL } from "@/config/site";
 import { docBanMoi, ngayVN } from "@/lib/ban-moi";
 
 export const metadata: Metadata = {
@@ -39,11 +39,11 @@ export default async function TaiVe() {
           </p>
         </div>
         <p className="cta">
-          <a className="btn may-tinh" href={ban?.url ?? DOWNLOAD_URL}>
+          <a className="btn may-tinh" href={ban?.url ?? RELEASES_URL}>
             Tải bộ cài (.exe)
           </a>
           <NutLienHe className="btn dien-thoai">Nhắn Zalo nhận link tải</NutLienHe>
-          <a className="btn ghost" href={DOWNLOAD_URL}>
+          <a className="btn ghost" href={RELEASES_URL}>
             Tất cả phiên bản
           </a>
         </p>

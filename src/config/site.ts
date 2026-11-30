@@ -7,8 +7,8 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://vj-ultra.g
 
 export const SITE_NAME = "VJ-Vituarl";
 
-/** Link tải bản cài mới nhất (không cần sửa khi phát hành bản mới). */
-export const DOWNLOAD_URL = "https://github.com/VJ-Ultra/vj-vituarl-releases/releases/latest";
+/** Trang GitHub liệt kê mọi bản phát hành (nút «Tất cả phiên bản», và dự phòng khi không đọc được latest.json). */
+export const RELEASES_URL = "https://github.com/VJ-Ultra/vj-vituarl-releases/releases/latest";
 
 /** Thông tin bản mới nhất (publish.ps1 cập nhật mỗi lần phát hành). Trang Tải về đọc lúc build. */
 export const LATEST_JSON_URL = "https://raw.githubusercontent.com/VJ-Ultra/vj-vituarl-releases/main/latest.json";
