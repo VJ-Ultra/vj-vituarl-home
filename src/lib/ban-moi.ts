@@ -6,9 +6,14 @@ export type BanMoi = { version: string; release_date: string; url: string; sha25
  * Đọc latest.json lúc build. Lỗi mạng hay file sai dạng thì trả null:
  * trang Tải về vẫn có link tới trang phát hành, build không hỏng.
  */
+// Mỗi lần build một URL riêng: Workers Builds giữ cache fetch của Next (.next/cache) giữa các
+// lần build, nếu dùng URL cố định thì trang Tải về kẹt ở bản cũ. Trong cùng một lần build các
+// trang vẫn dùng chung một lần tải.
+const URL_LAN_BUILD = `${LATEST_JSON_URL}?build=${Date.now()}`;
+
 export async function docBanMoi(): Promise<BanMoi | null> {
   try {
-    const r = await fetch(LATEST_JSON_URL, { cache: "force-cache", signal: AbortSignal.timeout(10_000) });
+    const r = await fetch(URL_LAN_BUILD, { cache: "force-cache", signal: AbortSignal.timeout(10_000) });
     if (!r.ok) return null;
     const j = (await r.json()) as Partial<BanMoi>;
     if (typeof j.version !== "string" || typeof j.url !== "string" || !j.url.startsWith("https://github.com/")) return null;
