@@ -34,5 +34,11 @@ export const ngayVN = (d: string) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? d.split("-
 
 /** Link tải thẳng file .exe của bản mới nhất; không đọc được latest.json thì về trang phát hành. */
 export async function linkTai(): Promise<string> {
-  return (await docBanMoi())?.url ?? RELEASES_URL;
+  return (await banTai()).url;
+}
+
+/** Link tải + số phiên bản (null khi không đọc được latest.json) để ghi lên nút tải. */
+export async function banTai(): Promise<{ url: string; version: string | null }> {
+  const ban = await docBanMoi();
+  return { url: ban?.url ?? RELEASES_URL, version: ban?.version ?? null };
 }

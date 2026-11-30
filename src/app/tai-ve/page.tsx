@@ -3,6 +3,7 @@ import Link from "next/link";
 import { NutLienHe } from "@/components/NutLienHe";
 import { RELEASES_URL, SITE_URL } from "@/config/site";
 import { docBanMoi, ngayVN } from "@/lib/ban-moi";
+import { PhienBan } from "@/components/PhienBan";
 
 export const metadata: Metadata = {
   title: "Tải VJ-Vituarl cho Windows",
@@ -40,7 +41,7 @@ export default async function TaiVe() {
         </div>
         <p className="cta">
           <a className="btn may-tinh" href={ban?.url ?? RELEASES_URL}>
-            Tải bộ cài (.exe)
+            Tải bộ cài (.exe) <PhienBan version={ban?.version ?? null} />
           </a>
           <NutLienHe className="btn dien-thoai">Nhắn Zalo nhận link tải</NutLienHe>
           <a className="btn ghost" href={RELEASES_URL}>
