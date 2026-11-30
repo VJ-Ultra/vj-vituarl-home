@@ -13,9 +13,9 @@ export const RELEASES_URL = "https://github.com/VJ-Ultra/vj-vituarl-releases/rel
 /** Thông tin bản mới nhất (publish.ps1 cập nhật mỗi lần phát hành). Trang Tải về đọc lúc build. */
 export const LATEST_JSON_URL = "https://raw.githubusercontent.com/VJ-Ultra/vj-vituarl-releases/main/latest.json";
 
-/** Worker quản lý license (repo vj-vituarl-license/web) – trang Tra cứu license gọi `${LICENSE_API}/api/tra-cuu`. */
+/** Worker tra cứu license công khai (repo vj-vituarl-license/web, env tra-cuu) – trang Tra cứu license gọi `${LICENSE_API}/api/tra-cuu`. */
 export const LICENSE_API = (
-  process.env.NEXT_PUBLIC_LICENSE_API || "https://vj-vituarl-license.phanhuy121096.workers.dev"
+  process.env.NEXT_PUBLIC_LICENSE_API || "https://vj-vituarl-tra-cuu.phanhuy121096.workers.dev"
 ).replace(/\/+$/, "");
 
 /**
