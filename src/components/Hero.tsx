@@ -1,7 +1,8 @@
-import { DOWNLOAD_URL } from "@/config/site";
+import { linkTai } from "@/lib/ban-moi";
 import { NutLienHe } from "./NutLienHe";
 
-export function Hero() {
+export async function Hero() {
+  const tai = await linkTai();
   return (
     <section className="wrap hero">
       <h1>Một app thay 5 phần mềm chạy show</h1>
@@ -11,7 +12,7 @@ export function Hero() {
       </p>
 
       <p className="cta">
-        <a className="btn may-tinh" href={DOWNLOAD_URL}>
+        <a className="btn may-tinh" href={tai}>
           Tải bản miễn phí cho Windows
         </a>
         <NutLienHe className="btn dien-thoai">Nhắn Zalo nhận link tải</NutLienHe>

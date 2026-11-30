@@ -1,4 +1,4 @@
-import { LATEST_JSON_URL } from "@/config/site";
+import { LATEST_JSON_URL, RELEASES_URL } from "@/config/site";
 
 export type BanMoi = { version: string; release_date: string; url: string; sha256: string; notes: string };
 
@@ -26,3 +26,8 @@ export async function docBanMoi(): Promise<BanMoi | null> {
 
 /** "2026-11-29" → "29/11/2026" */
 export const ngayVN = (d: string) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? d.split("-").reverse().join("/") : d);
+
+/** Link tải thẳng file .exe của bản mới nhất; không đọc được latest.json thì về trang phát hành. */
+export async function linkTai(): Promise<string> {
+  return (await docBanMoi())?.url ?? RELEASES_URL;
+}

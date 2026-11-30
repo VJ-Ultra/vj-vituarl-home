@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { DOWNLOAD_URL, GIA, LIEN_HE, formatVnd } from "@/config/site";
+import { GIA, LIEN_HE, formatVnd } from "@/config/site";
+import { linkTai } from "@/lib/ban-moi";
 import { NutLienHe, daCoLienHe } from "./NutLienHe";
 
 const DONG: [string, string, string, string][] = [
@@ -18,7 +19,8 @@ const DONG: [string, string, string, string][] = [
   ["Máy dự phòng nóng", "–", "–", "✓"],
 ];
 
-export function BangGia() {
+export async function BangGia() {
+  const tai = await linkTai();
   return (
     <section id="bang-gia" className="wrap">
       <h2>
@@ -52,7 +54,7 @@ export function BangGia() {
             <tr className="hanh-dong">
               <th />
               <td>
-                <a className="btn ghost may-tinh" href={DOWNLOAD_URL}>
+                <a className="btn ghost may-tinh" href={tai}>
                   Tải miễn phí
                 </a>
                 <NutLienHe className="btn ghost dien-thoai">Nhận link tải</NutLienHe>
@@ -154,7 +156,8 @@ export function LienHe() {
   );
 }
 
-export function ChanTrang() {
+export async function ChanTrang() {
+  const tai = await linkTai();
   return (
     <footer className="wrap chan-trang">
       <nav className="chan-menu" aria-label="Liên kết cuối trang">
@@ -178,7 +181,7 @@ export function ChanTrang() {
         </div>
       </nav>
       <p>
-        © VJ-Vituarl · <a href={DOWNLOAD_URL}>Tải bản mới nhất</a>
+        © VJ-Vituarl · <a href={tai}>Tải bản mới nhất</a>
       </p>
       <p className="ghi-chu">
         Người tổ chức sự kiện chịu trách nhiệm bản quyền âm nhạc khi biểu diễn công cộng và tuân thủ điều khoản sử dụng
