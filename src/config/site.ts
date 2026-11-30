@@ -3,7 +3,7 @@
  */
 
 /** Tên miền chính thức (dùng cho canonical, ảnh chia sẻ, sitemap). Đặt NEXT_PUBLIC_SITE_URL khi build trên Cloudflare. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://vj-ultra.github.io/vj-vituarl-home").replace(/\/+$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://vj-vituarl-home.phanhuy121096.workers.dev").replace(/\/+$/, "");
 
 export const SITE_NAME = "VJ-Vituarl";
 
