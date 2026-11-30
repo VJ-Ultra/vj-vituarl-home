@@ -1,8 +1,9 @@
-import { linkTai } from "@/lib/ban-moi";
+import { banTai } from "@/lib/ban-moi";
+import { PhienBan } from "./PhienBan";
 import { NutLienHe } from "./NutLienHe";
 
 export async function Hero() {
-  const tai = await linkTai();
+  const tai = await banTai();
   return (
     <section className="wrap hero">
       <h1>Một app thay 5 phần mềm chạy show</h1>
@@ -12,8 +13,8 @@ export async function Hero() {
       </p>
 
       <p className="cta">
-        <a className="btn may-tinh" href={tai}>
-          Tải bản miễn phí cho Windows
+        <a className="btn may-tinh" href={tai.url}>
+          Tải bản miễn phí cho Windows <PhienBan version={tai.version} />
         </a>
         <NutLienHe className="btn dien-thoai">Nhắn Zalo nhận link tải</NutLienHe>
         <a className="btn ghost" href="#dung-thu">

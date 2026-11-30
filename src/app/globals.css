@@ -25,6 +25,9 @@ h3 { font-size:18px; margin:0 0 6px; }
 .btn.nho { padding:8px 14px; font-size:15px; }
 .btn:hover { filter:brightness(1.1); }
 .dien-thoai { display:none; }
+/* nhãn phiên bản trên nút tải */
+.phien-ban { display:inline-block; margin-left:6px; padding:1px 8px; border-radius:999px; font-size:.78em; font-weight:600; line-height:1.5; vertical-align:1px; background:rgba(255,255,255,.2); }
+.btn.ghost .phien-ban { background:var(--line); color:var(--fg); }
 
 /* hero */
 .hero h1 { font-size:clamp(32px, 6vw, 52px); margin:24px 0 12px; }
