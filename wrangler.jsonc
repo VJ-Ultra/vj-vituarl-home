@@ -1,7 +1,12 @@
-// Dùng khi triển khai bằng Cloudflare Workers (static assets). Với Cloudflare Pages thì không cần file này.
+// Cloudflare Workers (static assets): `npx wrangler deploy` tự chạy `npm run build` rồi đăng thư mục out/.
+// Workers Builds: để trống Build command trong dashboard (bước build đã khai ở đây), Deploy command `npx wrangler deploy`.
+// Với Cloudflare Pages thì không cần file này.
 {
   "name": "vj-vituarl-home",
   "compatibility_date": "2026-11-01",
+  "build": {
+    "command": "npm run build"
+  },
   "assets": {
     "directory": "./out",
     "not_found_handling": "404-page"

@@ -18,9 +18,9 @@ export const LATEST_JSON_URL = "https://raw.githubusercontent.com/VJ-Ultra/vj-vi
  * Có thể đặt bằng biến môi trường khi build: NEXT_PUBLIC_ZALO, NEXT_PUBLIC_PHONE, NEXT_PUBLIC_EMAIL.
  */
 export const LIEN_HE = {
-  zalo: process.env.NEXT_PUBLIC_ZALO || "",
+  zalo: process.env.NEXT_PUBLIC_ZALO || "0969 547 388",
   dienThoai: process.env.NEXT_PUBLIC_PHONE || "",
-  email: process.env.NEXT_PUBLIC_EMAIL || "",
+  email: process.env.NEXT_PUBLIC_EMAIL || "phanhuy121096@gmail.com",
 };
 
 /** Giá mở bán (đ). Đổi ở đây là bảng giá và dữ liệu SEO đổi theo. */

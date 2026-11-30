@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { DOWNLOAD_URL, GIA, formatVnd } from "@/config/site";
+import { DOWNLOAD_URL, GIA, LIEN_HE, formatVnd } from "@/config/site";
 import { NutLienHe, daCoLienHe } from "./NutLienHe";
 
 const DONG: [string, string, string, string][] = [
@@ -135,14 +135,19 @@ export function LienHe() {
         Hỏi giá, xin dùng thử, đặt demo 10 phút qua Zalo video: bên em mở mẫu tiệc cưới, cho MC quét QR, chuyển mục bằng
         một phím và xuất báo cáo sau show để anh/chị xem.
       </p>
+      {/* Chỉ hiện kênh đã cấu hình (src/config/site.ts hoặc biến môi trường). */}
       <p className="kenh">
-        <NutLienHe kenh="zalo">Nhắn Zalo</NutLienHe>
-        <NutLienHe kenh="dien-thoai" className="btn ghost">
-          Gọi điện
-        </NutLienHe>
-        <NutLienHe kenh="email" className="btn ghost">
-          Gửi email
-        </NutLienHe>
+        {LIEN_HE.zalo && <NutLienHe kenh="zalo">Nhắn Zalo {LIEN_HE.zalo}</NutLienHe>}
+        {LIEN_HE.dienThoai && (
+          <NutLienHe kenh="dien-thoai" className="btn ghost">
+            Gọi {LIEN_HE.dienThoai}
+          </NutLienHe>
+        )}
+        {LIEN_HE.email && (
+          <NutLienHe kenh="email" className="btn ghost">
+            {LIEN_HE.email}
+          </NutLienHe>
+        )}
       </p>
       {!daCoLienHe() && <p className="ghi-chu">Số Zalo / điện thoại / email đang được cập nhật.</p>}
     </section>
