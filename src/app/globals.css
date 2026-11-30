@@ -225,3 +225,19 @@ main.wrap .luoi a:not(.the-link) { color:#aab4ff; }
   .dien-thoai { display:inline-block; }
   .zalo-noi { display:flex; }
 }
+
+/* tra cứu license */
+.tra-cuu { display:grid; gap:12px; margin:8px 0 16px; }
+.tra-cuu label { display:grid; gap:4px; font-weight:600; }
+.tra-cuu input { font:inherit; font-family:ui-monospace, Consolas, monospace; font-size:17px; color:var(--fg); background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; text-transform:uppercase; }
+.tra-cuu input:focus { outline:2px solid var(--accent); outline-offset:1px; }
+.tra-cuu .btn:disabled { opacity:.6; cursor:wait; }
+.ket-qua { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--ok); border-radius:12px; padding:18px 20px; }
+.ket-qua.het-cap-nhat { border-left-color:#fbbf24; }
+.ket-qua.het-ve, .ket-qua.da-thay { border-left-color:var(--muted); }
+.ket-qua h2 { margin:4px 0 8px !important; font-size:22px; }
+.ket-qua dl { display:grid; grid-template-columns:120px 1fr; gap:4px 12px; margin:12px 0; }
+.ket-qua dt { color:var(--muted); }
+.ket-qua dd { margin:0; }
+.khoa-license { word-break:break-all; font-family:ui-monospace, Consolas, monospace; font-size:12px; background:var(--bg2); border-radius:8px; padding:10px; color:#cfd3dc; }
+.hai-cot section > h2:first-child { margin-top:0; }

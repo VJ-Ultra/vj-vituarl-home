@@ -13,6 +13,11 @@ export const RELEASES_URL = "https://github.com/VJ-Ultra/vj-vituarl-releases/rel
 /** Thông tin bản mới nhất (publish.ps1 cập nhật mỗi lần phát hành). Trang Tải về đọc lúc build. */
 export const LATEST_JSON_URL = "https://raw.githubusercontent.com/VJ-Ultra/vj-vituarl-releases/main/latest.json";
 
+/** Worker quản lý license (repo vj-vituarl-license/web) – trang Tra cứu license gọi `${LICENSE_API}/api/tra-cuu`. */
+export const LICENSE_API = (
+  process.env.NEXT_PUBLIC_LICENSE_API || "https://vj-vituarl-license.phanhuy121096.workers.dev"
+).replace(/\/+$/, "");
+
 /**
  * Liên hệ bán hàng. Để trống thì các nút cuộn tới mục Liên hệ và trang báo "đang được cập nhật".
  * Có thể đặt bằng biến môi trường khi build: NEXT_PUBLIC_ZALO, NEXT_PUBLIC_PHONE, NEXT_PUBLIC_EMAIL.

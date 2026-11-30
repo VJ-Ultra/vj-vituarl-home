@@ -175,6 +175,7 @@ export async function ChanTrang() {
         </div>
         <div>
           <strong>Hỗ trợ</strong>
+          <Link href="/tra-cuu-license">Tra cứu license</Link>
           <Link href="/huong-dan/xu-ly-su-co">Xử lý sự cố</Link>
           <Link href="/#hoi-dap">Hỏi đáp</Link>
           <Link href="/#lien-he">Liên hệ</Link>

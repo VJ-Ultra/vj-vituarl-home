@@ -215,6 +215,10 @@ export const BAI: Bai[] = [
             <li>Giấy phép gắn với máy. Đổi tên máy không ảnh hưởng.</li>
             <li>Đổi máy hoặc cài lại Windows: gửi mã máy mới, bên bán cấp lại khoá.</li>
             <li>
+              Lỡ mất khoá khi cài lại app (cùng máy): lấy lại ở trang{" "}
+              <Link href="/tra-cuu-license">Tra cứu license</Link> bằng mã máy và số license.
+            </li>
+            <li>
               Gói Studio có khoá cho 2 máy (máy chính và máy dự phòng): gửi cả 2 mã máy.
             </li>
             <li>
